@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Chẩn đoán mức độ trưởng thành quản trị con người và hiệu suất doanh nghiệp.">
+  <title>Chẩn đoán Human Performance | Anpha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    :root { --dg-blue:#0b2a4a; --dg-primary:#1a5fa8; --dg-orange:#e8672a; --dg-teal:#0f8a72; --dg-paper:#fff; --dg-cream:#f7f8fa; --dg-line:#dce5ed; --dg-muted:#637184; }
+    body { background:var(--dg-cream); color:var(--dg-blue); }
+    .diagnostic-header { background:#fff; border-bottom:1px solid var(--dg-line); }
+    .diagnostic-header .container { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .dg-brand { color:var(--dg-primary); font-weight:800; font-size:27px; letter-spacing:-1px; }
+    .dg-brand small { display:block; color:var(--dg-muted); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .dg-help { color:var(--dg-muted); font-size:13px; }
+    .dg-hero { padding:68px 0 44px; background:radial-gradient(circle at 85% 10%,#dcecf9,transparent 30%), linear-gradient(135deg,#f8fbfe,#edf4fa); }
+    .dg-hero-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:48px; align-items:center; }
+    .dg-kicker { display:inline-flex; gap:8px; align-items:center; color:var(--dg-primary); font-size:12px; letter-spacing:.12em; font-weight:800; text-transform:uppercase; }
+    .dg-kicker::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--dg-orange); }
+    .dg-hero h1 { font-size:clamp(31px,4vw,50px); line-height:1.16; letter-spacing:-1.5px; margin:15px 0 18px; max-width:690px; }
+    .dg-hero h1 span { color:var(--dg-primary); }
+    .dg-hero p { max-width:650px; color:#47576a; font-size:16px; line-height:1.75; }
+    .dg-assurance { background:var(--dg-blue); padding:27px 30px; border-radius:18px; color:#fff; box-shadow:0 20px 45px rgba(11,42,74,.17); }
+    .dg-assurance strong { font-size:29px; display:block; margin-bottom:5px; }
+    .dg-assurance p { color:#d8e6f2; font-size:13px; line-height:1.55; margin:0 0 20px; }
+    .dg-assurance-list { display:grid; gap:12px; font-size:12px; color:#fff; }
+    .dg-assurance-list span::before { content:"✓"; color:#86d9c7; font-weight:800; margin-right:9px; }
+    .diagnostic { padding:0 0 72px; }
+    .dg-card { max-width:940px; margin:0 auto; background:var(--dg-paper); border:1px solid var(--dg-line); border-radius:22px; box-shadow:0 18px 45px rgba(11,42,74,.09); overflow:hidden; }
+    .dg-card-top { padding:27px 38px 20px; border-bottom:1px solid var(--dg-line); }
+    .dg-progress-line { display:flex; justify-content:space-between; gap:12px; color:var(--dg-muted); font-size:12px; font-weight:700; margin-bottom:11px; }
+    .dg-progress-bar { height:7px; border-radius:999px; background:#e5edf3; overflow:hidden; }
+    .dg-progress-value { height:100%; width:0; border-radius:inherit; background:linear-gradient(90deg,var(--dg-primary),#4da0d6); transition:width .25s ease; }
+    .dg-steps { display:flex; gap:6px; margin-top:20px; }
+    .dg-step { flex:1; height:4px; border-radius:4px; background:#e4eaf0; }
+    .dg-step.done,.dg-step.active { background:var(--dg-primary); }
+    .dg-content { padding:42px 58px 48px; }
+    .dg-screen[hidden] { display:none; }
+    .dg-intro h2 { font-size:27px; margin:0 0 12px; letter-spacing:-.5px; }
+    .dg-intro > p { color:var(--dg-muted); line-height:1.7; max-width:690px; }
+    .dg-dimensions { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:28px 0; }
+    .dg-dimension { padding:14px 11px; border:1px solid var(--dg-line); border-radius:12px; color:var(--dg-muted); font-size:11px; line-height:1.45; }
+    .dg-dimension b { color:var(--dg-primary); display:block; font-size:16px; margin-bottom:4px; }
+    .dg-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:24px; }
+    .dg-field label { display:block; margin:0 0 7px; color:var(--dg-blue); font-size:12px; font-weight:700; }
+    .dg-field input,.dg-field select { box-sizing:border-box; width:100%; border:1px solid #cbd8e3; border-radius:9px; padding:12px 13px; color:var(--dg-blue); font:inherit; font-size:13px; background:#fff; }
+    .dg-field input:focus,.dg-field select:focus { outline:3px solid #d9eafa; border-color:var(--dg-primary); }
+    .dg-consent { display:flex; align-items:flex-start; gap:9px; margin:19px 0 25px; color:var(--dg-muted); font-size:12px; line-height:1.55; }
+    .dg-consent input { margin-top:3px; accent-color:var(--dg-primary); }
+    .dg-button { border:0; border-radius:10px; padding:14px 22px; background:linear-gradient(120deg,var(--dg-primary),#2878bd); box-shadow:0 9px 20px rgba(26,95,168,.22); color:#fff; cursor:pointer; font:700 14px 'Be Vietnam Pro',sans-serif; transition:transform .2s,box-shadow .2s; }
+    .dg-button:hover { transform:translateY(-2px); box-shadow:0 13px 25px rgba(26,95,168,.3); }
+    .dg-button:disabled { opacity:.45; cursor:not-allowed; transform:none; box-shadow:none; }
+    .dg-button.secondary { color:var(--dg-primary); background:#eef5fb; box-shadow:none; }
+    .dg-question-group { color:var(--dg-primary); font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px; }
+    .dg-question { font-size:clamp(21px,2.7vw,30px); line-height:1.36; letter-spacing:-.5px; margin:0 0 9px; max-width:760px; }
+    .dg-question-hint { color:var(--dg-muted); line-height:1.6; font-size:13px; margin-bottom:25px; }
+    .dg-options { display:grid; gap:10px; }
+    .dg-option { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1px solid var(--dg-line); border-radius:11px; cursor:pointer; transition:border-color .18s,background .18s,transform .18s; }
+    .dg-option:hover { border-color:#8db9db; transform:translateX(2px); }
+    .dg-option.selected { border-color:var(--dg-primary); background:#f0f7fc; box-shadow:inset 0 0 0 1px var(--dg-primary); }
+    .dg-option-score { display:flex; flex:0 0 26px; width:26px; height:26px; border-radius:50%; background:#eaf2fa; color:var(--dg-primary); align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+    .dg-option.selected .dg-option-score { background:var(--dg-primary); color:#fff; }
+    .dg-option span:last-child { color:#33465a; line-height:1.52; font-size:13px; }
+    .dg-nav { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:29px; }
+    .dg-error { color:#bb3c21; font-size:12px; font-weight:600; }
+    .dg-result-header { text-align:center; padding:5px 0 30px; }
+    .dg-result-header p { color:var(--dg-primary); font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .dg-score { font-size:68px; line-height:1; font-weight:800; letter-spacing:-4px; color:var(--dg-blue); }
+    .dg-score small { font-size:21px; letter-spacing:0; color:var(--dg-muted); }
+    .dg-level { color:var(--dg-orange); font-size:13px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; margin-top:11px; }
+    .dg-result-summary { background:#f1f7fb; border-left:4px solid var(--dg-primary); padding:18px 20px; border-radius:0 10px 10px 0; color:#405366; line-height:1.68; font-size:14px; }
+    .dg-result-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; margin-top:26px; }
+    .dg-panel { border:1px solid var(--dg-line); border-radius:14px; padding:20px; }
+    .dg-panel h3 { margin:0 0 16px; font-size:14px; color:var(--dg-blue); }
+    .dg-meter { margin:0 0 13px; }
+    .dg-meter-label { display:flex; justify-content:space-between; gap:10px; color:#405366; font-size:12px; margin-bottom:6px; }
+    .dg-meter-label b { color:var(--dg-primary); }
+    .dg-meter-bar { height:7px; background:#e7edf2; border-radius:99px; overflow:hidden; }
+    .dg-meter-bar i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--dg-primary),#69afd9); }
+    .dg-panel .eyebrow { font-size:10px; color:var(--dg-muted); font-weight:800; letter-spacing:.09em; text-transform:uppercase; margin-bottom:6px; }
+    .dg-panel .highlight { font-size:17px; font-weight:800; color:var(--dg-blue); line-height:1.35; margin-bottom:17px; }
+    .dg-priorities { margin:0; padding:0; list-style:none; counter-reset:priority; }
+    .dg-priorities li { counter-increment:priority; display:flex; gap:10px; margin:11px 0; color:#405366; font-size:13px; line-height:1.5; }
+    .dg-priorities li::before { content:"0" counter(priority); color:var(--dg-orange); font-size:12px; font-weight:800; }
+    .dg-ceo-question { margin-top:22px; padding:22px; background:var(--dg-blue); border-radius:13px; color:#fff; }
+    .dg-ceo-question small { display:block; color:#a9cae4; text-transform:uppercase; letter-spacing:.1em; font-weight:800; font-size:10px; margin-bottom:9px; }
+    .dg-ceo-question p { font-size:16px; line-height:1.55; margin:0; font-weight:600; }
+    .dg-result-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:28px; }
+    .dg-result-actions a { text-decoration:none; }
+    .dg-save-note { margin-top:15px; text-align:center; color:var(--dg-muted); font-size:11px; }
+    @media (max-width:760px) { .diagnostic-header .container{min-height:62px}.dg-help{display:none}.dg-hero{padding:45px 0 100px}.dg-hero-grid,.dg-result-grid{grid-template-columns:1fr}.dg-assurance{display:none}.dg-card{margin:-68px 14px 0}.dg-card-top{padding:21px 22px 16px}.dg-content{padding:31px 22px}.dg-dimensions{grid-template-columns:repeat(2,1fr)}.dg-form-grid{grid-template-columns:1fr}.dg-question{font-size:23px}.dg-score{font-size:58px}.dg-nav{align-items:flex-end}.dg-option{padding:13px}.dg-result-grid{gap:14px} }
+    /* The answering flow is intentionally compact on phones so a complete question
+       and its five answers stay visible without needing to scroll. */
+    @media (max-width:760px) {
+      .diagnostic-header .container { min-height:52px; }
+      .dg-brand { font-size:23px; }
+      .dg-brand small { display:none; }
+      .dg-hero { display:none; }
+      .diagnostic { min-height:calc(100svh - 52px); padding:0; display:flex; align-items:stretch; }
+      .diagnostic > .container { width:100%; padding:0; display:flex; }
+      .dg-card { width:100%; margin:0; border:0; border-radius:0; box-shadow:none; }
+      .dg-card-top { padding:12px 18px 10px; }
+      .dg-progress-line { margin-bottom:7px; font-size:10px; }
+      .dg-progress-bar { height:5px; }
+      .dg-steps { margin-top:10px; }
+      .dg-content { padding:18px; }
+      #questionScreen { min-height:calc(100svh - 118px); display:flex; flex-direction:column; }
+      .dg-question-group { margin-bottom:7px; font-size:10px; }
+      .dg-question { margin-bottom:5px; font-size:clamp(17px,5.1vw,21px); line-height:1.27; }
+      .dg-question-hint { margin:0 0 12px; font-size:11px; line-height:1.4; }
+      .dg-options { gap:6px; }
+      .dg-option { gap:9px; padding:7px 9px; border-radius:9px; }
+      .dg-option-score { flex-basis:21px; width:21px; height:21px; font-size:10px; }
+      .dg-nav { margin-top:auto; padding-top:12px; }
+      .dg-button { padding:10px 13px; border-radius:8px; font-size:12px; }
+      .dg-error { font-size:10px; }
+    }
+    @media (max-width:380px), (max-height:700px) {
+      .dg-card-top { padding-top:9px; padding-bottom:7px; }
+      .dg-steps { margin-top:7px; }
+      .dg-content { padding:12px 15px; }
+      .dg-question { font-size:16px; }
+      .dg-question-hint { display:none; }
+      .dg-options { gap:4px; }
+      .dg-option { padding:5px 7px; }
+      .dg-nav { padding-top:7px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="diagnostic-header"><div class="container"><a class="dg-brand" href="index.html">Anpha<small>Solutions &amp; Training</small></a><span class="dg-help">Chẩn đoán bảo mật · 3–5 phút</span></div></header>
+  <main>
+    <section class="dg-hero"><div class="container dg-hero-grid"><div><span class="dg-kicker">Executive Diagnostic</span><h1>Con người đang tạo ra bao nhiêu <span>giá trị</span> cho doanh nghiệp?</h1><p>Đánh giá nhanh mức độ trưởng thành về quản trị con người và hiệu suất, dành riêng cho CEO, Ban điều hành và lãnh đạo nhân sự.</p></div><aside class="dg-assurance"><strong>20 câu hỏi</strong><p>Một góc nhìn cô đọng về hệ thống nhân sự, năng lực và tác động kinh doanh.</p><div class="dg-assurance-list"><span>Hoàn thành trong 3–5 phút</span><span>Kết quả theo 5 chiều quản trị</span><span>Thông tin được bảo mật</span></div></aside></div></section>
+    <section class="diagnostic"><div class="container"><div class="dg-card">
+      <div class="dg-card-top"><div class="dg-progress-line"><span id="progressLabel">Bắt đầu chẩn đoán</span><span id="progressCount">20 câu · 3–5 phút</span></div><div class="dg-progress-bar"><div class="dg-progress-value" id="progressValue"></div></div><div class="dg-steps" id="groupSteps" aria-label="Tiến độ theo nhóm"></div></div>
+      <div class="dg-content">
+        <section class="dg-screen dg-intro" id="introScreen"><h2>Trước khi bắt đầu</h2><p>Hãy trả lời theo thực trạng doanh nghiệp hiện tại. Kết quả không phải xếp hạng, mà là điểm khởi đầu để xác định những ưu tiên có tác động lớn nhất.</p><div class="dg-dimensions"><div class="dg-dimension"><b>01</b>Nền tảng nhân sự</div><div class="dg-dimension"><b>02</b>Quy trình &amp; dữ liệu HR</div><div class="dg-dimension"><b>03</b>Quản trị hiệu suất</div><div class="dg-dimension"><b>04</b>Năng lực &amp; nhân tài</div><div class="dg-dimension"><b>05</b>Con người → kinh doanh</div></div><form id="leadForm" novalidate><div class="dg-form-grid"><div class="dg-field"><label for="fullName">Họ và tên *</label><input id="fullName" name="fullName" autocomplete="name" required></div><div class="dg-field"><label for="company">Tên doanh nghiệp *</label><input id="company" name="company" autocomplete="organization" required></div><div class="dg-field"><label for="title">Chức danh *</label><input id="title" name="title" placeholder="VD: Tổng Giám đốc" required></div><div class="dg-field"><label for="email">Email công việc *</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="dg-field"><label for="phone">Số điện thoại</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div><div class="dg-field"><label for="companySize">Quy mô nhân sự</label><select id="companySize" name="companySize"><option value="">Chọn quy mô</option><option>1–50 nhân sự</option><option>51–200 nhân sự</option><option>201–500 nhân sự</option><option>Trên 500 nhân sự</option></select></div></div><label class="dg-consent"><input id="consent" type="checkbox" required><span>Tôi đồng ý để Anpha lưu thông tin và liên hệ tư vấn dựa trên kết quả chẩn đoán này.</span></label><p class="dg-error" id="introError" hidden></p><button class="dg-button" type="submit">Bắt đầu chẩn đoán →</button></form></section>
+        <section class="dg-screen" id="questionScreen" hidden><div class="dg-question-group" id="questionGroup"></div><h2 class="dg-question" id="questionText"></h2><p class="dg-question-hint">Chọn một mô tả sát nhất với thực trạng hiện tại.</p><div class="dg-options" id="options"></div><div class="dg-nav"><button class="dg-button secondary" type="button" id="backButton">← Quay lại</button><div><span class="dg-error" id="questionError" hidden>Vui lòng chọn một phương án để tiếp tục.</span><button class="dg-button" type="button" id="nextButton">Tiếp tục →</button></div></div></section>
+        <section class="dg-screen" id="resultScreen" hidden><div class="dg-result-header"><p>Your Human Performance Score</p><div class="dg-score"><span id="overallScore">0</span><small>/ 100</small></div><div class="dg-level" id="levelName"></div></div><div class="dg-result-summary" id="resultSummary"></div><div class="dg-result-grid"><section class="dg-panel"><h3>Điểm theo từng chiều</h3><div id="dimensionMeters"></div></section><section class="dg-panel"><div class="eyebrow">Điểm mạnh</div><div class="highlight" id="strengthText"></div><div class="eyebrow">Điểm mù cần ưu tiên</div><div class="highlight" id="blindSpotText"></div><h3>03 ưu tiên hành động</h3><ol class="dg-priorities" id="priorities"></ol></section></div><div class="dg-ceo-question"><small>Một câu hỏi CEO nên đặt ra</small><p>“Nếu tăng 10% hiệu suất của đội ngũ hiện tại, doanh thu/lợi nhuận của doanh nghiệp sẽ thay đổi thế nào?”</p></div><div class="dg-result-actions"><a class="dg-button" href="mailto:info@anpha-co.vn?subject=Đăng ký chẩn đoán chuyên sâu">Khám phá chẩn đoán chuyên sâu →</a><button class="dg-button secondary" type="button" id="restartButton">Làm lại đánh giá</button></div><p class="dg-save-note" id="saveNote">Kết quả của bạn đang được lưu bảo mật.</p></section>
+      </div>
+    </div></div></section>
+  </main>
+  <script src="assets/js/diagnostic.js"></script>
+</body>
+</html>
