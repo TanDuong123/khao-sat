@@ -6,7 +6,7 @@
 4. Chọn **Deploy → New deployment → Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
-5. Sao chép URL kết thúc bằng `/exec`, dán vào `GOOGLE_SHEETS_WEB_APP_URL` tại đầu file `assets/js/diagnostic.js`.
+5. Sao chép URL kết thúc bằng `/exec`, dán vào `GOOGLE_SHEETS_WEB_APP_URL` tại đầu file `diagnostic.js`.
 6. Deploy lại mỗi khi sửa `Code.gs` và thay URL nếu Google tạo deployment mới.
 
 Sheet sẽ tự tạo tab `Diagnostic responses` và hàng tiêu đề khi nhận phản hồi đầu tiên.

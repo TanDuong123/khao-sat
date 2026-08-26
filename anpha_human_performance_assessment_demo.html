@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anpha Human Performance Assessment � Demo</title>
+<style>
+:root{
+  --navy:#10243e; --blue:#2878c8; --light:#eef5fb; --text:#243447;
+  --muted:#6d7c8d; --line:#dce5ee; --green:#2f8f62; --orange:#d98b32; --red:#c94b4b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.container{max-width:1050px;margin:0 auto;padding:28px 18px 50px}
+.hero{background:linear-gradient(135deg,#10243e,#1d4f7d);color:white;border-radius:18px;padding:34px 38px;margin-bottom:22px}
+.logo{font-weight:800;letter-spacing:2px;font-size:15px}
+.hero h1{margin:12px 0 8px;font-size:30px}
+.hero p{margin:0;line-height:1.6;color:#e4edf6}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 6px 20px rgba(16,36,62,.06);margin-bottom:18px}
+.progress{height:8px;background:#e7edf3;border-radius:20px;overflow:hidden;margin:10px 0 24px}
+.progress>div{height:100%;background:var(--blue);transition:.25s}
+.qno{color:var(--blue);font-weight:700;font-size:14px}
+.question{font-size:22px;line-height:1.4;font-weight:700;margin:10px 0 22px}
+.options{display:grid;gap:11px}
+.option{border:1px solid var(--line);border-radius:12px;padding:15px 16px;cursor:pointer;background:#fff;text-align:left;transition:.15s}
+.option:hover{border-color:#8bbbe8;background:#f7fbff}
+.option strong{display:inline-block;width:28px;color:var(--blue)}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#edf2f6;color:var(--navy)}
+.hidden{display:none}
+.score{font-size:58px;font-weight:800;color:var(--navy);margin:6px 0}
+.level{display:inline-block;background:#eaf4ff;color:var(--blue);padding:7px 12px;border-radius:20px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.metric{border:1px solid var(--line);border-radius:13px;padding:17px}
+.metric h3{margin:0 0 8px;font-size:15px}.metric .num{font-size:25px;font-weight:800}
+.bar{height:8px;background:#edf1f4;border-radius:20px;margin-top:10px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue)}
+.insight{background:#f7fafc;border-left:4px solid var(--blue);padding:16px;border-radius:8px;line-height:1.6}
+.badge-red{color:var(--red);font-weight:800}.badge-green{color:var(--green);font-weight:800}
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:25px}
+@media(max-width:700px){.hero{padding:26px 22px}.hero h1{font-size:24px}.grid{grid-template-columns:1fr}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="hero">
+    <div class="logo">ANPHA SOLUTIONS & TRAINING</div>
+    <h1>Human Performance Maturity Assessment</h1>
+    <p>B?n demo ch?n do�n m?c d? tru?ng th�nh trong qu?n tr? con ngu?i � phi�n b?n so b? d�nh cho workshop / tr�nh b�y n?i b?.</p>
+  </section>
+
+  <div id="intro" class="card">
+    <h2>Doanh nghi?p dang qu?n tr? con ngu?i ? m?c n�o?</h2>
+    <p>B? d�nh gi� g?m 20 c�u h?i thu?c 5 nh�m: Workforce, HR Process & Data, Performance, Capability & Talent v� People ? Business Impact.</p>
+    <p><b>Th?i gian:</b> kho?ng 3�5 ph�t.</p>
+    <p><b>Luu �:</b> ��y l� b?n demo/screening, chua ph?i audit ho?c ch?ng nh?n ch�nh th?c.</p>
+    <button class="primary" onclick="start()">B?t d?u d�nh gi�</button>
+  </div>
+
+  <div id="quiz" class="card hidden">
+    <div class="qno" id="qno"></div>
+    <div class="progress"><div id="progress"></div></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="nav">
+      <button class="secondary" id="back" onclick="back()">Quay l?i</button>
+      <button class="primary" id="next" onclick="next()">Ti?p t?c</button>
+    </div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="qno">HUMAN PERFORMANCE SCORE</div>
+      <div class="score" id="score"></div>
+      <div class="level" id="level"></div>
+      <h2 id="headline"></h2>
+      <div class="insight" id="summary"></div>
+    </div>
+    <div class="card">
+      <h2>5 kh�a c?nh qu?n tr?</h2>
+      <div class="grid" id="metrics"></div>
+    </div>
+    <div class="card">
+      <h2>�i?m m?nh & di?m ngh?n</h2>
+      <p id="strength"></p>
+      <p id="bottleneck"></p>
+      <h3>3 uu ti�n d? xu?t</h3>
+      <ol id="priorities"></ol>
+    </div>
+    <div class="card">
+      <h2>Nguy�n t?c d�nh gi�</h2>
+      <p>K?t qu? du?c x�y d?ng t? 5 dimensions v� 20 ti�u ch�, k?t h?p di?m t?ng th? v?i di?m t?ng nh�m d? nh?n di?n m?c d? tru?ng th�nh v� di?m ngh?n. Tr?ng s? v� ngu?ng trong b?n n�y l� c?u h�nh th? nghi?m, c?n du?c hi?u ch?nh sau giai do?n pilot.</p>
+      <button class="primary" onclick="window.print()">In / Luu PDF</button>
+      <button class="secondary" onclick="location.reload()">L�m l?i</button>
+    </div>
+  </div>
+  <div class="footer">ANPHA � Demo concept � Human Performance ? Business Impact</div>
+</div>
+
+<script>
+const groups = [
+ {name:"Workforce Foundation", questions:[
+  "Doanh nghi?p hi?n c� m?t ngu?n d? li?u nh�n s? t?p trung v� du?c c?p nh?t thu?ng xuy�n kh�ng?",
+  "Doanh nghi?p c� bi?t r� co c?u nh�n s? theo v? tr�, ph�ng ban v� nang l?c kh�ng?",
+  "Khi m?t nh�n s? ch? ch?t ngh? vi?c, doanh nghi?p c� d�nh gi� du?c m?c d? ?nh hu?ng kh�ng?",
+  "CEO/ban l�nh d?o c� th? nhanh ch�ng tr? l?i doanh nghi?p dang c� bao nhi�u ngu?i v� h? dang ? d�u kh�ng?"
+ ]},
+ {name:"HR Process & Data", questions:[
+  "C�c quy tr�nh HR quan tr?ng (tuy?n d?ng, onboarding, d�nh gi�, ngh? vi?c...) du?c chu?n h�a ? m?c n�o?",
+  "Bao nhi�u nghi?p v? HR dang du?c th?c hi?n tr�n h? th?ng thay v� Excel/Zalo/email?",
+  "Khi c?n b�o c�o nh�n s?, HR m?t bao l�u d? c� d? li?u d�ng tin c?y?",
+  "D? li?u tuy?n d?ng ? nh�n s? ? ch?m c�ng ? hi?u su?t ? d�o t?o c� du?c li�n k?t v?i nhau kh�ng?"
+ ]},
+ {name:"Performance Management", questions:[
+  "M?i v? tr� c� m?c ti�u/KPI r� r�ng v� g?n v?i m?c ti�u c?a ph�ng ban/doanh nghi?p kh�ng?",
+  "Doanh nghi?p d�nh gi� hi?u su?t d?a ch? y?u v�o d? li?u n�o?",
+  "Khi m?t nh�n vi�n c� hi?u su?t th?p, doanh nghi?p c� x�c d?nh du?c nguy�n nh�n g?c kh�ng?",
+  "CEO c� bi?t chi ph� nh�n s? dang t?o ra bao nhi�u gi� tr?/doanh thu kh�ng?"
+ ]},
+ {name:"Capability & Talent", questions:[
+  "Doanh nghi?p c� bi?t nh?ng nang l?c quan tr?ng nh?t d? th?c hi?n chi?n lu?c kh�ng?",
+  "Khi nh�n vi�n l�m chua d?t, doanh nghi?p c� ph�n bi?t v?n d? nang l?c v?i v?n d? c�ng c?/quy tr�nh/qu?n l�/d?ng l?c kh�ng?",
+  "��o t?o du?c l?a ch?n ch? y?u d?a tr�n di?u g�?",
+  "Sau d�o t?o, doanh nghi?p c� do s? thay d?i v? hi?u su?t t?i noi l�m vi?c kh�ng?"
+ ]},
+ {name:"People ? Business Impact", questions:[
+  "CEO c� th? nh�n th?y m?i li�n h? gi?a d? li?u nh�n s? v� k?t qu? kinh doanh kh�ng?",
+  "Doanh nghi?p c� theo d�i nang su?t theo ngu?i/ph�ng ban kh�ng?",
+  "Khi doanh thu ho?c hi?u su?t gi?m, doanh nghi?p c� ph�n t�ch y?u t? con ngu?i trong nguy�n nh�n kh�ng?",
+  "N?u CEO h?i �Con ngu?i dang t?o ra bao nhi�u gi� tr? cho doanh nghi?p?�, doanh nghi?p c� th? tr? l?i b?ng d? li?u kh�ng?"
+ ]}
+];
+
+const labels = [
+ "0 � Chua c� / g?n nhu chua th?c hi?n",
+ "1 � C� c�ch l�m nhung r?i r?c, ph? thu?c c� nh�n",
+ "2 � �� c� quy tr�nh/h? th?ng co b?n",
+ "3 � �u?c v?n h�nh v� do lu?ng tuong d?i thu?ng xuy�n",
+ "4 � D? li?u li�n th�ng, ch? d?ng t?i uu v� h? tr? ra quy?t d?nh"
+];
+
+// Weight th? nghi?m: Performance & Business Impact cao hon.
+const weights = [0.15,0.15,0.25,0.20,0.25];
+let questions=[], answers=[], index=0;
+
+groups.forEach((g,gi)=>g.questions.forEach(q=>questions.push({group:gi,groupName:g.name,text:q})));
+
+function start(){
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ render();
+}
+function render(){
+ const q=questions[index];
+ document.getElementById("qno").textContent=`C�U ${index+1}/20 � ${q.groupName}`;
+ document.getElementById("progress").style.width=((index)/19*100)+"%";
+ document.getElementById("question").textContent=q.text;
+ const box=document.getElementById("options"); box.innerHTML="";
+ labels.forEach((t,v)=>{
+  const b=document.createElement("button"); b.className="option";
+  b.innerHTML=`<strong>${v}</strong>${t}`;
+  b.onclick=()=>{answers[index]=v; [...box.children].forEach(x=>x.style.borderColor=""); b.style.borderColor="#2878c8";};
+  if(answers[index]===v)b.style.borderColor="#2878c8";
+  box.appendChild(b);
+ });
+ document.getElementById("back").disabled=index===0;
+ document.getElementById("next").textContent=index===questions.length-1?"Xem k?t qu?":"Ti?p t?c";
+}
+function back(){if(index>0){index--;render()}}
+function next(){
+ if(answers[index]===undefined){alert("Vui l�ng ch?n m?t phuong �n tru?c khi ti?p t?c.");return}
+ if(index<questions.length-1){index++;render()}else{showResult()}
+}
+function calc(){
+ let groupScores=[0,0,0,0,0];
+ groups.forEach((g,gi)=>{
+  const vals=questions.map((q,i)=>q.group===gi?answers[i]:null).filter(v=>v!==null);
+  groupScores[gi]=vals.reduce((a,b)=>a+b,0)/(vals.length*4)*100;
+ });
+ let overall=groupScores.reduce((s,v,i)=>s+v*weights[i],0);
+ return {groupScores,overall};
+}
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+ const r=calc(), s=Math.round(r.overall);
+ document.getElementById("score").textContent=s+"/100";
+ let level, headline, summary;
+ if(s<=20){level="LEVEL 1 � ADMINISTRATIVE";headline="HR ch? y?u dang x? l� h�nh ch�nh.";
+ summary="Doanh nghi?p c?n x�y n?n t?ng d? li?u, quy tr�nh v� chu?n h�a tru?c khi c� th? qu?n tr? hi?u su?t m?t c�ch nh?t qu�n."}
+ else if(s<=40){level="LEVEL 2 � CONTROLLED";headline="�� c� n?n t?ng qu?n l� nhung c�n ph�n m?nh.";
+ summary="Doanh nghi?p d� h�nh th�nh m?t s? quy tr�nh, tuy nhi�n d? li?u v� c�ch v?n h�nh c�n ph? thu?c nhi?u v�o c� nh�n."}
+ else if(s<=60){level="LEVEL 3 � PERFORMANCE";headline="Doanh nghi?p d� b?t d?u qu?n tr? b?ng hi?u su?t.";
+ summary="N?n t?ng HR d� h�nh th�nh, nhung kh? nang k?t n?i d? li?u con ngu?i v?i nang su?t v� k?t qu? kinh doanh c�n h?n ch?."}
+ else if(s<=80){level="LEVEL 4 � DATA-DRIVEN";headline="D? li?u d� b?t d?u tr? th�nh c�ng c? qu?n tr?.";
+ summary="Doanh nghi?p c� n?n t?ng tuong d?i t?t d? ph�n t�ch v� t?i uu ngu?n l?c, nhung v?n c�n co h?i n�ng c?p kh? nang d? b�o v� t?i uu Human Performance."}
+ else{level="LEVEL 5 � HUMAN PERFORMANCE";headline="Con ngu?i dang du?c qu?n tr? nhu m?t ngu?n l?c t?o gi� tr?.";
+ summary="Doanh nghi?p c� kh? nang k?t n?i d? li?u con ngu?i, hi?u su?t v� business impact d? h? tr? quy?t d?nh v� c?i thi?n li�n t?c."}
+ document.getElementById("level").textContent=level;
+ document.getElementById("headline").textContent=headline;
+ document.getElementById("summary").textContent=summary;
+
+ const names=["Workforce","HR Process & Data","Performance","Capability & Talent","Business Impact"];
+ const metrics=document.getElementById("metrics"); metrics.innerHTML="";
+ r.groupScores.forEach((v,i)=>{
+  metrics.innerHTML+=`<div class="metric"><h3>${names[i]}</h3><div class="num">${Math.round(v)}/100</div><div class="bar"><span style="width:${v}%"></span></div></div>`;
+ });
+ const max=Math.max(...r.groupScores), min=Math.min(...r.groupScores);
+ const si=r.groupScores.indexOf(max), bi=r.groupScores.indexOf(min);
+ document.getElementById("strength").innerHTML=`<span class="badge-green">�i?m m?nh:</span> ${names[si]} � ${Math.round(max)}/100`;
+ document.getElementById("bottleneck").innerHTML=`<span class="badge-red">�i?m ngh?n:</span> ${names[bi]} � ${Math.round(min)}/100`;
+
+ const p=document.getElementById("priorities"); p.innerHTML="";
+ const priorityMap={
+  "Workforce":"Chu?n h�a h? so v� workforce data; x�c d?nh c�c v? tr�/nang l?c tr?ng y?u.",
+  "HR Process & Data":"S? h�a workflow v� k?t n?i d? li?u HR xuy�n su?t v�ng d?i nh�n vi�n.",
+  "Performance":"Li�n k?t m?c ti�u c� nh�n ? ph�ng ban ? chi?n lu?c v� x�y performance review c� d? li?u.",
+  "Capability & Talent":"X�c d?nh competency gaps v� ch? can thi?p d�o t?o khi d� th?c s? l� nguy�n nh�n.",
+  "Business Impact":"K?t n?i people data v?i productivity, chi ph� nh�n s? v� k?t qu? kinh doanh."
+ };
+ [names[bi],names.indexOf(names[bi])===2?"Business Impact":"Performance",names.indexOf(names[bi])===3?"Business Impact":"Capability & Talent"].forEach(x=>{
+  if(![...p.children].some(li=>li.textContent.includes(x))) {
+   const li=document.createElement("li"); li.textContent=priorityMap[x]||"X�y d?ng l? tr�nh c?i thi?n d?a tr�n d? li?u."; p.appendChild(li);
+  }
+ });
+}
+</script>
+</body>
+</html>

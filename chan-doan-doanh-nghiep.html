@@ -8,10 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
   <style>
     :root { --dg-blue:#0b2a4a; --dg-primary:#1a5fa8; --dg-orange:#e8672a; --dg-teal:#0f8a72; --dg-paper:#fff; --dg-cream:#f7f8fa; --dg-line:#dce5ed; --dg-muted:#637184; }
-    body { background:var(--dg-cream); color:var(--dg-blue); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--dg-cream); color:var(--dg-blue); font-family:'Be Vietnam Pro',sans-serif; }
+    .container { width:min(1180px,calc(100% - 40px)); margin:0 auto; }
     .diagnostic-header { background:#fff; border-bottom:1px solid var(--dg-line); }
     .diagnostic-header .container { min-height:74px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
     .dg-brand { color:var(--dg-primary); font-weight:800; font-size:27px; letter-spacing:-1px; }
@@ -132,7 +133,7 @@
   </style>
 </head>
 <body>
-  <header class="diagnostic-header"><div class="container"><a class="dg-brand" href="index.html">Anpha<small>Solutions &amp; Training</small></a><span class="dg-help">Chẩn đoán bảo mật · 3–5 phút</span></div></header>
+  <header class="diagnostic-header"><div class="container"><a class="dg-brand" href="https://anpha-co.vn" target="_top">Anpha<small>Solutions &amp; Training</small></a><span class="dg-help">Chẩn đoán bảo mật · 3–5 phút</span></div></header>
   <main>
     <section class="dg-hero"><div class="container dg-hero-grid"><div><span class="dg-kicker">Executive Diagnostic</span><h1>Con người đang tạo ra bao nhiêu <span>giá trị</span> cho doanh nghiệp?</h1><p>Đánh giá nhanh mức độ trưởng thành về quản trị con người và hiệu suất, dành riêng cho CEO, Ban điều hành và lãnh đạo nhân sự.</p></div><aside class="dg-assurance"><strong>20 câu hỏi</strong><p>Một góc nhìn cô đọng về hệ thống nhân sự, năng lực và tác động kinh doanh.</p><div class="dg-assurance-list"><span>Hoàn thành trong 3–5 phút</span><span>Kết quả theo 5 chiều quản trị</span><span>Thông tin được bảo mật</span></div></aside></div></section>
     <section class="diagnostic"><div class="container"><div class="dg-card">
@@ -144,6 +145,6 @@
       </div>
     </div></div></section>
   </main>
-  <script src="assets/js/diagnostic.js"></script>
+  <script src="diagnostic.js"></script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/anpha_human_performance_assessment_demo",
+      "destination": "/chan-doan-doanh-nghiep",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/chan-doan-doanh-nghiep",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://anpha-co.vn https://www.anpha-co.vn" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }
+      ]
+    }
+  ]
+}
