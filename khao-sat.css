@@ -1,0 +1,35 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #0b2a4a; background: #f2f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+header { background: white; border-bottom: 1px solid #dce5ed; }
+header .wrap, .actions, .heading { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+header .wrap, .heading { justify-content: space-between; }
+header .wrap { padding-block: 14px; }
+header strong { font-size: 1.5rem; }
+a { color: #1a5fa8; }
+.wrap { width: min(760px, calc(100% - 32px)); margin: auto; }
+main { padding-block: 24px 48px; }
+h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.2; margin: 0 0 22px; }
+h2 { margin: 0; font-size: 1.3rem; }
+.card { padding: clamp(16px, 4vw, 28px); border: 1px solid #dce5ed; border-radius: 18px; background: white; box-shadow: 0 10px 30px #0b2a4a0b; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: 16px; padding: 0; }
+#options { display: grid; gap: 8px; }
+label { display: flex; align-items: flex-start; gap: 10px; padding: 11px; border: 1px solid #dce5ed; border-radius: 10px; cursor: pointer; }
+label:has(input:checked) { background: #eaf4ff; border-color: #1a5fa8; }
+label:has(input:disabled) { cursor: default; }
+input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: #1a5fa8; }
+.actions { margin-top: 16px; }
+button { font: inherit; font-weight: 700; color: white; background: #1a5fa8; padding: 8px 14px; border: 1px solid #1a5fa8; border-radius: 9px; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.secondary { color: #1a5fa8; background: white; }
+.caption, #selection, #total { color: #47576a; }
+.notice { background: #fff3df; padding: 10px 14px; border-radius: 8px; }
+#status:empty { margin: 14px 0; }
+.chart { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; text-align: center; }
+.plot { height: 120px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #b4c8dc; background: #f2f6fa; }
+.bar { width: min(70%, 44px); background: #1a5fa8; border-radius: 5px 5px 0 0; }
+.chart strong { font-size: clamp(.7rem, 3vw, .95rem); }
+.legend { padding-left: 24px; margin-bottom: 0; }
+.legend li + li { margin-top: 8px; }
+.legend strong { display: block; font-size: .875rem; }
