@@ -2,7 +2,7 @@
 
 ## Khảo sát vận hành doanh nghiệp
 
-- Trang bình chọn trên Vercel có đường dẫn `/khao-sat`. Mỗi phiếu chọn 1 hoặc 2 vấn đề. Biểu đồ hiển thị số lượt chọn và tỷ lệ theo tổng số người bình chọn.
+- Trang bình chọn trên Vercel có đường dẫn `/khao-sat`. Mỗi phiếu chọn 1 hoặc 2 vấn đề. Biểu đồ hiển thị số người đã chọn từng vấn đề.
 - Kết nối Neon Postgres với dự án trong [Vercel Marketplace](https://vercel.com/marketplace/neon), hoặc dùng PostgreSQL trên Render với URL kết nối **External**.
 - Mở trình chạy SQL của database và chạy [database/poll.sql](database/poll.sql) một lần để tạo bảng. Nếu dùng các database riêng cho Production và Preview, chạy tệp SQL trên từng database.
 - Xác nhận biến môi trường `DATABASE_URL` của dự án Vercel trỏ đến database đã tạo bảng. Dùng URL kết nối có TLS, ưu tiên URL có pooling nếu nhà cung cấp hỗ trợ. Giữ URL trong phần cấu hình máy chủ của Vercel.

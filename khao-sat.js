@@ -6,9 +6,6 @@ const status = document.querySelector('#status');
 const total = document.querySelector('#total');
 const demo = new URLSearchParams(location.search).get('demo') === '1';
 const key = demo ? 'anpha-poll-demo' : 'anpha-poll';
-const percentFormat = new Intl.NumberFormat('vi-VN', {
-  style: 'percent', maximumFractionDigits: 1
-});
 let pending = false;
 let ballot;
 
@@ -53,24 +50,25 @@ function showResults({ voters, counts }) {
   chart.replaceChildren();
   legend.replaceChildren();
   options.forEach((option, index) => {
+    const label = option.labels[0];
     const ratio = voters ? counts[index] / voters : 0;
-    const percent = percentFormat.format(ratio);
+    const count = counts[index].toLocaleString('vi-VN');
     const column = document.createElement('div');
     const value = document.createElement('strong');
     const plot = document.createElement('div');
     const bar = document.createElement('div');
-    value.textContent = percent;
+    value.textContent = count;
     plot.className = 'plot';
     bar.className = 'bar';
     bar.style.height = `${ratio * 100}%`;
     plot.append(bar);
-    column.append(value, plot, String(index + 1));
+    column.append(value, plot, label.querySelector('b').textContent.slice(0, -1));
     chart.append(column);
 
     const item = document.createElement('li');
     const detail = document.createElement('strong');
-    detail.textContent = `${counts[index].toLocaleString('vi-VN')} lượt chọn · ${percent}`;
-    item.append(option.nextElementSibling.textContent, detail);
+    detail.textContent = `${count} người chọn`;
+    item.append(label.querySelector('span').textContent, detail);
     legend.append(item);
   });
   document.querySelector('#results').hidden = false;

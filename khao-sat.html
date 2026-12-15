@@ -22,12 +22,12 @@
       <fieldset aria-describedby="selection">
         <legend>Anh/chị chọn tối đa 2 vấn đề (painpoint) đang xảy ra và đang ảnh hưởng đến hoạt động công ty</legend>
         <div id="options">
-          <label><input type="checkbox" name="issue" value="1"><span>Công ty bận rộn nhưng kết quả kinh doanh vẫn dậm chân tại chỗ.</span></label>
-          <label><input type="checkbox" name="issue" value="2"><span>Sếp vẫn phải tự tay làm hoặc tự xử lý phần lớn việc khó.</span></label>
-          <label><input type="checkbox" name="issue" value="3"><span>Nhân viên làm xong việc nhưng kết quả vẫn không như sếp mong đợi.</span></label>
-          <label><input type="checkbox" name="issue" value="4"><span>Giao việc nhưng không có thước đo chung nên sếp và nhân sự đánh giá lệch nhau.</span></label>
-          <label><input type="checkbox" name="issue" value="5"><span>Không rõ KPI nào đang ảnh hưởng đến kết quả của công ty.</span></label>
-          <label><input type="checkbox" name="issue" value="6"><span>Càng đông người, vận hành càng rối, sếp càng mất kiểm soát.</span></label>
+          <label><input type="checkbox" name="issue" value="1"><b>a.</b> <span>Công ty bận rộn nhưng kết quả kinh doanh vẫn dậm chân tại chỗ.</span></label>
+          <label><input type="checkbox" name="issue" value="2"><b>b.</b> <span>Sếp vẫn phải tự tay làm hoặc tự xử lý phần lớn việc khó.</span></label>
+          <label><input type="checkbox" name="issue" value="3"><b>c.</b> <span>Nhân viên làm xong việc nhưng kết quả vẫn không như sếp mong đợi.</span></label>
+          <label><input type="checkbox" name="issue" value="4"><b>d.</b> <span>Giao việc nhưng không có thước đo chung nên sếp và nhân sự đánh giá lệch nhau.</span></label>
+          <label><input type="checkbox" name="issue" value="5"><b>e.</b> <span>Không rõ KPI nào đang ảnh hưởng đến kết quả của công ty.</span></label>
+          <label><input type="checkbox" name="issue" value="6"><b>f.</b> <span>Càng đông người, vận hành càng rối, sếp càng mất kiểm soát.</span></label>
         </div>
       </fieldset>
       <div class="actions"><button id="submit" disabled>Gửi bình chọn</button><span id="selection" aria-live="polite">Đã chọn 0/2</span></div>
@@ -37,9 +37,9 @@
       <div class="heading"><h2 id="results-title">Kết quả bình chọn</h2><button id="refresh" type="button" class="secondary">Làm mới</button></div>
       <p id="total" aria-live="polite"></p>
       <div id="results" hidden>
-        <p class="caption">Chiều cao cột thể hiện tỷ lệ người tham gia đã chọn từng vấn đề. Mỗi người có thể chọn tối đa 2 vấn đề.</p>
+        <p class="caption">Mỗi cột hiển thị số người đã chọn vấn đề tương ứng.</p>
         <div id="chart" class="chart" aria-hidden="true"></div>
-        <ol id="legend" class="legend"></ol>
+        <ol id="legend" class="legend" type="a"></ol>
       </div>
     </section>
   </main>
