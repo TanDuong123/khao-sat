@@ -4,6 +4,7 @@
 
 - Người tham gia vào `/khao-sat` để chọn 1 hoặc 2 vấn đề và gửi phiếu.
 - Người quản trị vào `/ket-qua-khao-sat`, nhập mã quản trị và bấm **Làm mới** để đọc số liệu mới nhất. Biểu đồ hiển thị số người đã chọn từng vấn đề.
+- Sau khi mở kết quả, nút **Xóa dữ liệu** xóa vĩnh viễn toàn bộ phiếu trong database khi quản trị viên xác nhận. Thao tác này không đặt lại trạng thái đã bình chọn trên trình duyệt của người tham gia.
 - Kết nối Neon Postgres với dự án trong [Vercel Marketplace](https://vercel.com/marketplace/neon), hoặc dùng PostgreSQL trên Render với URL kết nối **External**.
 - Mở trình chạy SQL của database và chạy [database/poll.sql](database/poll.sql) một lần để tạo bảng. Nếu dùng các database riêng cho Production và Preview, chạy tệp SQL trên từng database.
 - Xác nhận biến môi trường `DATABASE_URL` của dự án Vercel trỏ đến database đã tạo bảng. Dùng URL kết nối có TLS, ưu tiên URL có pooling nếu nhà cung cấp hỗ trợ. Giữ URL trong phần cấu hình máy chủ của Vercel.

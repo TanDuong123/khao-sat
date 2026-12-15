@@ -20,7 +20,10 @@
     <section class="card" aria-labelledby="results-title">
       <div class="heading">
         <h1 id="results-title">Kết quả bình chọn</h1>
-        <button id="refresh" type="button" class="secondary" hidden>Làm mới</button>
+        <div class="result-actions">
+          <button id="refresh" type="button" class="secondary" hidden>Làm mới</button>
+          <button id="clear-results" type="button" class="danger" hidden>Xóa dữ liệu</button>
+        </div>
       </div>
       <p id="demo" class="notice" hidden>Kết quả dùng thử lấy từ các phiếu đã lưu trong trình duyệt này.</p>
       <form id="admin-access" class="admin-access" method="post">

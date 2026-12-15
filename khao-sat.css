@@ -24,6 +24,8 @@ a { color: var(--accent-ink); }
 main { padding-block: 24px 48px; }
 h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.2; margin: 0 0 22px; }
 .heading h1 { margin: 0; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+button.danger { background: white; border-color: #a12622; color: #a12622; }
 .card { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 10px 30px #182a460b; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { font-weight: 700; margin-bottom: 16px; padding: 0; }

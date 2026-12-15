@@ -14,6 +14,11 @@ export function readDemoVotes() {
   return JSON.parse(localStorage.getItem(demoVotesKey) || '[]');
 }
 
+export function clearDemoVotes() {
+  localStorage.removeItem(demoVotesKey);
+  localStorage.removeItem('anpha-poll-demo');
+}
+
 export function saveDemoVote(vote) {
   const votes = readDemoVotes();
   if (votes.some(item => item.id === vote.id)) return;
