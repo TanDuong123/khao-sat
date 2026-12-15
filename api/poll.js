@@ -1,4 +1,5 @@
 const { Pool } = require('pg');
+const { createHash, timingSafeEqual } = require('node:crypto');
 
 let pool;
 
@@ -12,6 +13,16 @@ module.exports = async function handler(req, res) {
   const vote = req.body;
   if (req.method === 'POST' && !validVote(vote)) {
     return res.status(400).json({ ok: false });
+  }
+  if (req.method === 'GET') {
+    const adminPassword = process.env.POLL_ADMIN_PASSWORD;
+    if (!adminPassword) return res.status(503).json({ ok: false });
+    const authorization = req.headers.authorization;
+    if (!authorization?.startsWith('Bearer ') ||
+      !timingSafeEqual(digest(authorization.slice(7)), digest(adminPassword))) {
+      res.setHeader('WWW-Authenticate', 'Bearer');
+      return res.status(401).json({ ok: false });
+    }
   }
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) return res.status(503).json({ ok: false });
@@ -27,6 +38,7 @@ module.exports = async function handler(req, res) {
         'INSERT INTO business_poll_votes (id, first_choice, second_choice) VALUES ($1, $2, $3) ON CONFLICT (id) DO NOTHING',
         [vote.id, first, second]
       );
+      return res.status(200).json({ ok: true });
     }
     const { rows: [results] } = await pool.query(`
       SELECT COUNT(*) AS voters,
@@ -45,6 +57,10 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ ok: false });
   }
 };
+
+function digest(value) {
+  return createHash('sha256').update(value).digest();
+}
 
 function validVote(vote) {
   return typeof vote?.id === 'string' &&

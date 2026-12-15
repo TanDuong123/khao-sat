@@ -1,15 +1,29 @@
+import { demo, issues, saveDemoVote } from './poll-data.js';
+
 const poll = document.querySelector('#poll');
-const options = [...poll.elements.issue];
+const fieldset = document.querySelector('#options');
 const submit = document.querySelector('#submit');
-const refresh = document.querySelector('#refresh');
 const status = document.querySelector('#status');
-const total = document.querySelector('#total');
-const demo = new URLSearchParams(location.search).get('demo') === '1';
 const key = demo ? 'anpha-poll-demo' : 'anpha-poll';
 let pending = false;
 let ballot;
 
 document.querySelector('#demo').hidden = !demo;
+
+const options = issues.map(issue => {
+  const label = document.createElement('label');
+  const input = document.createElement('input');
+  input.type = 'checkbox';
+  input.name = 'issue';
+  input.value = issue.id;
+  const letter = document.createElement('b');
+  letter.textContent = `${issue.letter}.`;
+  const text = document.createElement('span');
+  text.textContent = issue.text;
+  label.append(input, letter, text);
+  fieldset.append(label);
+  return input;
+});
 
 function updateOptions() {
   const count = options.filter(option => option.checked).length;
@@ -19,74 +33,19 @@ function updateOptions() {
   }
   submit.disabled = pending || Boolean(ballot?.saved) || count === 0 || count > 2;
   submit.textContent = ballot?.saved ? 'Đã bình chọn' : 'Gửi bình chọn';
-  refresh.disabled = pending;
 }
 
-async function requestResults(vote) {
+async function saveVote(vote) {
   if (demo) {
-    const votes = JSON.parse(localStorage.getItem('anpha-poll-demo-votes') || '[]');
-    if (vote && !votes.some(item => item.id === vote.id)) {
-      votes.push(vote);
-      localStorage.setItem('anpha-poll-demo-votes', JSON.stringify(votes));
-    }
-    return {
-      voters: votes.length,
-      counts: options.map(option => votes.filter(item => item.choices.includes(Number(option.value))).length)
-    };
+    saveDemoVote(vote);
+    return;
   }
-  const response = await fetch('/api/poll', vote && {
+  const response = await fetch('/api/poll', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(vote)
   });
   if (!response.ok) throw new Error('Poll request failed');
-  return response.json();
-}
-
-function showResults({ voters, counts }) {
-  total.textContent = voters ? `${voters.toLocaleString('vi-VN')} người đã bình chọn` : 'Chưa có lượt bình chọn.';
-  const chart = document.querySelector('#chart');
-  const legend = document.querySelector('#legend');
-  chart.replaceChildren();
-  legend.replaceChildren();
-  options.forEach((option, index) => {
-    const label = option.labels[0];
-    const ratio = voters ? counts[index] / voters : 0;
-    const count = counts[index].toLocaleString('vi-VN');
-    const column = document.createElement('div');
-    const value = document.createElement('strong');
-    const plot = document.createElement('div');
-    const bar = document.createElement('div');
-    value.textContent = count;
-    plot.className = 'plot';
-    bar.className = 'bar';
-    bar.style.height = `${ratio * 100}%`;
-    plot.append(bar);
-    column.append(value, plot, label.querySelector('b').textContent.slice(0, -1));
-    chart.append(column);
-
-    const item = document.createElement('li');
-    const detail = document.createElement('strong');
-    detail.textContent = `${count} người chọn`;
-    item.append(label.querySelector('span').textContent, detail);
-    legend.append(item);
-  });
-  document.querySelector('#results').hidden = false;
-}
-
-async function loadResults() {
-  if (pending) return;
-  pending = true;
-  updateOptions();
-  total.textContent = 'Đang tải kết quả…';
-  try {
-    showResults(await requestResults());
-  } catch {
-    total.textContent = 'Không tải được kết quả. Vui lòng bấm Làm mới để thử lại.';
-  } finally {
-    pending = false;
-    updateOptions();
-  }
 }
 
 poll.addEventListener('change', updateOptions);
@@ -100,10 +59,9 @@ poll.addEventListener('submit', async event => {
   try {
     ballot ||= { id: crypto.randomUUID(), choices };
     localStorage.setItem(key, JSON.stringify(ballot));
-    const results = await requestResults({ id: ballot.id, choices: ballot.choices });
+    await saveVote({ id: ballot.id, choices: ballot.choices });
     ballot.saved = true;
     localStorage.setItem(key, JSON.stringify(ballot));
-    showResults(results);
     status.textContent = 'Đã ghi nhận bình chọn của anh/chị.';
   } catch {
     status.textContent = 'Chưa xác nhận được bình chọn. Vui lòng thử lại.';
@@ -113,7 +71,6 @@ poll.addEventListener('submit', async event => {
   }
 });
 
-refresh.addEventListener('click', loadResults);
 try {
   ballot = JSON.parse(localStorage.getItem(key) || 'null');
   if (ballot) {
@@ -123,4 +80,4 @@ try {
 } catch {
   ballot = null;
 }
-loadResults();
+updateOptions();

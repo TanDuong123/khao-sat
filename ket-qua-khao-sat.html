@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#182a46">
+  <title>Kết quả bình chọn | Anpha</title>
+  <link rel="stylesheet" href="khao-sat.css?v=2">
+  <script src="ket-qua-khao-sat.js" type="module"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <img class="brand-logo" src="logo.png" width="1280" height="465" alt="Anpha Solutions &amp; Training">
+      <a id="survey-link" href="khao-sat.html">Trang khảo sát</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card" aria-labelledby="results-title">
+      <div class="heading">
+        <h1 id="results-title">Kết quả bình chọn</h1>
+        <button id="refresh" type="button" class="secondary" hidden>Làm mới</button>
+      </div>
+      <p id="demo" class="notice" hidden>Kết quả dùng thử lấy từ các phiếu đã lưu trong trình duyệt này.</p>
+      <form id="admin-access" class="admin-access" method="post">
+        <label for="admin-code">Mã quản trị</label>
+        <input id="admin-code" type="password" required autocomplete="current-password">
+        <button type="submit">Xem kết quả</button>
+      </form>
+      <p id="status" role="status"></p>
+      <div id="results" hidden>
+        <p id="total" aria-live="polite"></p>
+        <p class="caption">Mỗi cột hiển thị số người đã chọn vấn đề tương ứng ở trang khảo sát.</p>
+        <div id="chart" class="chart" role="group" aria-label="Số người chọn theo từng vấn đề"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

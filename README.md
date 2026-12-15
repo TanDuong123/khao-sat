@@ -2,12 +2,14 @@
 
 ## Khảo sát vận hành doanh nghiệp
 
-- Trang bình chọn trên Vercel có đường dẫn `/khao-sat`. Mỗi phiếu chọn 1 hoặc 2 vấn đề. Biểu đồ hiển thị số người đã chọn từng vấn đề.
+- Người tham gia vào `/khao-sat` để chọn 1 hoặc 2 vấn đề và gửi phiếu.
+- Người quản trị vào `/ket-qua-khao-sat`, nhập mã quản trị và bấm **Làm mới** để đọc số liệu mới nhất. Biểu đồ hiển thị số người đã chọn từng vấn đề.
 - Kết nối Neon Postgres với dự án trong [Vercel Marketplace](https://vercel.com/marketplace/neon), hoặc dùng PostgreSQL trên Render với URL kết nối **External**.
 - Mở trình chạy SQL của database và chạy [database/poll.sql](database/poll.sql) một lần để tạo bảng. Nếu dùng các database riêng cho Production và Preview, chạy tệp SQL trên từng database.
 - Xác nhận biến môi trường `DATABASE_URL` của dự án Vercel trỏ đến database đã tạo bảng. Dùng URL kết nối có TLS, ưu tiên URL có pooling nếu nhà cung cấp hỗ trợ. Giữ URL trong phần cấu hình máy chủ của Vercel.
-- Deploy lại rồi mở `/khao-sat`. API `/api/poll` lưu phiếu vào PostgreSQL và trả tổng số người bình chọn cùng số lượt chọn của từng vấn đề. Website cập nhật biểu đồ ngay sau khi gửi phiếu hoặc bấm **Làm mới**.
-- Mở `/khao-sat?demo=1` trên Vercel hoặc `khao-sat.html?demo=1` qua máy chủ tĩnh ở máy cá nhân để xem thử. Phiếu thử chỉ lưu trên trình duyệt. Khảo sát ghi nhận một phiếu trên mỗi hồ sơ trình duyệt, dựa vào bộ nhớ cục bộ.
+- Thêm biến máy chủ `POLL_ADMIN_PASSWORD` trong Vercel và deploy lại. Dùng một mã ngẫu nhiên dài, ví dụ mã tạo từ `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Trang kết quả dùng mã này để truy cập API. [Hướng dẫn biến môi trường Vercel](https://vercel.com/docs/environment-variables/managing-environment-variables)
+- `POST /api/poll` lưu phiếu vào PostgreSQL và xác nhận đã nhận phiếu. `GET /api/poll` yêu cầu mã quản trị và đọc số liệu hiện tại. Bấm **Làm mới** chỉ đọc lại số liệu.
+- Để thử, mở `khao-sat.html?demo=1` và `ket-qua-khao-sat.html?demo=1` qua cùng một máy chủ tĩnh và trong cùng hồ sơ trình duyệt. Phiếu thử lưu cục bộ. Khảo sát ghi nhận một phiếu trên mỗi hồ sơ trình duyệt, dựa vào bộ nhớ cục bộ.
 
 Trang demo tĩnh, không cần build step. URL chính sau khi deploy là:
 

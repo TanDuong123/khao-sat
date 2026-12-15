@@ -23,15 +23,19 @@ a { color: var(--accent-ink); }
 .wrap { width: min(760px, calc(100% - 32px)); margin: auto; }
 main { padding-block: 24px 48px; }
 h1 { font-size: clamp(1.65rem, 5vw, 2.5rem); line-height: 1.2; margin: 0 0 22px; }
-h2 { margin: 0; font-size: 1.3rem; }
+.heading h1 { margin: 0; }
 .card { padding: clamp(16px, 4vw, 28px); border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 10px 30px #182a460b; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { font-weight: 700; margin-bottom: 16px; padding: 0; }
 #options { display: grid; gap: 8px; }
-label { display: flex; align-items: flex-start; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
-label:has(input:checked) { background: var(--cream); border-color: var(--orange); }
-label:has(input:disabled) { cursor: default; }
-input { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent-ink); }
+#options label { display: flex; align-items: flex-start; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+#options label:has(input:checked) { background: var(--cream); border-color: var(--orange); }
+#options label:has(input:disabled) { cursor: default; }
+input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent-ink); }
+.admin-access:not([hidden]) { display: grid; gap: 8px; max-width: 320px; margin-top: 20px; }
+.admin-access label { font-weight: 650; }
+.admin-access input { font: inherit; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.admin-access button { justify-self: start; }
 .actions { margin-top: 16px; }
 button { font: inherit; font-weight: 700; color: var(--navy); background: var(--orange); padding: 8px 14px; border: 1px solid var(--orange); border-radius: 9px; cursor: pointer; }
 button:disabled { opacity: .55; cursor: default; }
@@ -43,6 +47,3 @@ button:disabled { opacity: .55; cursor: default; }
 .plot { height: 120px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid var(--line); background: var(--page); }
 .bar { width: min(70%, 44px); background: var(--orange); border-radius: 5px 5px 0 0; }
 .chart strong { font-size: clamp(.7rem, 3vw, .95rem); }
-.legend { padding-left: 24px; margin-bottom: 0; }
-.legend li + li { margin-top: 8px; }
-.legend strong { display: block; font-size: .875rem; }

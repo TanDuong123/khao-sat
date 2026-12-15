@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182a46">
   <title>Khảo sát vận hành doanh nghiệp | Anpha</title>
-  <link rel="stylesheet" href="khao-sat.css">
-  <script src="khao-sat.js" defer></script>
+  <link rel="stylesheet" href="khao-sat.css?v=2">
+  <script src="khao-sat.js?v=2" type="module"></script>
 </head>
 <body>
   <header>
@@ -21,27 +21,12 @@
     <form id="poll" class="card">
       <fieldset aria-describedby="selection">
         <legend>Anh/chị chọn tối đa 2 vấn đề (painpoint) đang xảy ra và đang ảnh hưởng đến hoạt động công ty</legend>
-        <div id="options">
-          <label><input type="checkbox" name="issue" value="1"><b>a.</b> <span>Công ty bận rộn nhưng kết quả kinh doanh vẫn dậm chân tại chỗ.</span></label>
-          <label><input type="checkbox" name="issue" value="2"><b>b.</b> <span>Sếp vẫn phải tự tay làm hoặc tự xử lý phần lớn việc khó.</span></label>
-          <label><input type="checkbox" name="issue" value="3"><b>c.</b> <span>Nhân viên làm xong việc nhưng kết quả vẫn không như sếp mong đợi.</span></label>
-          <label><input type="checkbox" name="issue" value="4"><b>d.</b> <span>Giao việc nhưng không có thước đo chung nên sếp và nhân sự đánh giá lệch nhau.</span></label>
-          <label><input type="checkbox" name="issue" value="5"><b>e.</b> <span>Không rõ KPI nào đang ảnh hưởng đến kết quả của công ty.</span></label>
-          <label><input type="checkbox" name="issue" value="6"><b>f.</b> <span>Càng đông người, vận hành càng rối, sếp càng mất kiểm soát.</span></label>
-        </div>
+        <div id="options"></div>
+        <noscript>Bật JavaScript để gửi bình chọn.</noscript>
       </fieldset>
       <div class="actions"><button id="submit" disabled>Gửi bình chọn</button><span id="selection" aria-live="polite">Đã chọn 0/2</span></div>
     </form>
     <p id="status" role="status"></p>
-    <section class="card" aria-labelledby="results-title">
-      <div class="heading"><h2 id="results-title">Kết quả bình chọn</h2><button id="refresh" type="button" class="secondary">Làm mới</button></div>
-      <p id="total" aria-live="polite"></p>
-      <div id="results" hidden>
-        <p class="caption">Mỗi cột hiển thị số người đã chọn vấn đề tương ứng.</p>
-        <div id="chart" class="chart" aria-hidden="true"></div>
-        <ol id="legend" class="legend" type="a"></ol>
-      </div>
-    </section>
   </main>
 </body>
 </html>
