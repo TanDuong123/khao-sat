@@ -3,13 +3,13 @@
 ## Khảo sát vận hành doanh nghiệp
 
 - Người tham gia vào `/khao-sat` để chọn 1 hoặc 2 vấn đề và gửi phiếu.
-- Người quản trị vào `/ket-qua-khao-sat`, nhập mã quản trị và bấm **Làm mới** để đọc số liệu mới nhất. Biểu đồ hiển thị số người đã chọn từng vấn đề.
+- Trang công khai `/ket-qua-khao-sat` tự tải kết quả tổng hợp. Bấm **Làm mới** để đọc số liệu mới nhất.
 - Sau khi mở kết quả, nút **Xóa dữ liệu** xóa vĩnh viễn toàn bộ phiếu trong database khi quản trị viên xác nhận. Thao tác này không đặt lại trạng thái đã bình chọn trên trình duyệt của người tham gia.
 - Kết nối Neon Postgres với dự án trong [Vercel Marketplace](https://vercel.com/marketplace/neon), hoặc dùng PostgreSQL trên Render với URL kết nối **External**.
 - Mở trình chạy SQL của database và chạy [database/poll.sql](database/poll.sql) một lần để tạo bảng. Nếu dùng các database riêng cho Production và Preview, chạy tệp SQL trên từng database.
 - Xác nhận biến môi trường `DATABASE_URL` của dự án Vercel trỏ đến database đã tạo bảng. Dùng URL kết nối có TLS, ưu tiên URL có pooling nếu nhà cung cấp hỗ trợ. Giữ URL trong phần cấu hình máy chủ của Vercel.
-- Thêm biến máy chủ `POLL_ADMIN_PASSWORD` trong Vercel và deploy lại. Dùng một mã ngẫu nhiên dài, ví dụ mã tạo từ `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Trang kết quả dùng mã này để truy cập API. [Hướng dẫn biến môi trường Vercel](https://vercel.com/docs/environment-variables/managing-environment-variables)
-- `POST /api/poll` lưu phiếu vào PostgreSQL và xác nhận đã nhận phiếu. `GET /api/poll` yêu cầu mã quản trị và đọc số liệu hiện tại. Bấm **Làm mới** chỉ đọc lại số liệu.
+- Để bật thao tác xóa phiếu, thêm biến máy chủ `POLL_ADMIN_PASSWORD` trong Vercel và deploy lại. Dùng một mã ngẫu nhiên dài, ví dụ mã tạo từ `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. [Hướng dẫn biến môi trường Vercel](https://vercel.com/docs/environment-variables/managing-environment-variables)
+- `POST /api/poll` lưu phiếu vào PostgreSQL. `GET /api/poll` trả kết quả tổng hợp công khai. `DELETE /api/poll` yêu cầu mã quản trị.
 - Để thử, mở `khao-sat.html?demo=1` và `ket-qua-khao-sat.html?demo=1` qua cùng một máy chủ tĩnh và trong cùng hồ sơ trình duyệt. Phiếu thử lưu cục bộ. Khảo sát ghi nhận một phiếu trên mỗi hồ sơ trình duyệt, dựa vào bộ nhớ cục bộ.
 
 Trang demo tĩnh, không cần build step. URL chính sau khi deploy là:

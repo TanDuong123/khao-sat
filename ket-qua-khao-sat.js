@@ -1,26 +1,15 @@
 import { clearDemoVotes, demo, issues, readDemoVotes } from './poll-data.js';
 
-const accessForm = document.querySelector('#admin-access');
+const resetDialog = document.querySelector('#reset-dialog');
+const resetForm = document.querySelector('#reset-form');
 const codeInput = document.querySelector('#admin-code');
-const unlock = accessForm.querySelector('button');
 const refresh = document.querySelector('#refresh');
 const clear = document.querySelector('#clear-results');
 const status = document.querySelector('#status');
 const total = document.querySelector('#total');
 const results = document.querySelector('#results');
 const chart = document.querySelector('#chart');
-let adminCode = '';
 let pending = false;
-
-function requireAdminCode() {
-  adminCode = '';
-  results.hidden = true;
-  refresh.hidden = true;
-  clear.hidden = true;
-  accessForm.hidden = false;
-  status.textContent = 'Mã quản trị không đúng. Vui lòng nhập lại.';
-  codeInput.focus();
-}
 
 function showResults({ voters, counts }) {
   total.textContent = voters ? `${voters.toLocaleString('vi-VN')} người đã bình chọn` : 'Chưa có lượt bình chọn.';
@@ -47,9 +36,8 @@ function showResults({ voters, counts }) {
 }
 
 async function loadResults() {
-  if (pending || (!demo && !adminCode)) return;
+  if (pending) return;
   pending = true;
-  unlock.disabled = true;
   refresh.disabled = true;
   clear.disabled = true;
   status.textContent = 'Đang tải kết quả…';
@@ -61,55 +49,22 @@ async function loadResults() {
         counts: issues.map(({ id }) => votes.filter(vote => vote.choices.includes(id)).length)
       });
     } else {
-      const response = await fetch('/api/poll', {
-        cache: 'no-store',
-        headers: { Authorization: `Bearer ${adminCode}` }
-      });
-      if (response.status === 401) {
-        requireAdminCode();
-        return;
-      }
+      const response = await fetch('/api/poll', { cache: 'no-store' });
       if (!response.ok) throw new Error('Poll request failed');
       showResults(await response.json());
-    }
-    accessForm.hidden = true;
-    const firstLoad = refresh.hidden;
-    refresh.hidden = false;
-    clear.hidden = false;
-    if (firstLoad && !demo) {
-      refresh.disabled = false;
-      refresh.focus();
     }
     status.textContent = 'Đã cập nhật kết quả.';
   } catch {
     status.textContent = 'Không tải được kết quả. Vui lòng thử lại.';
   } finally {
     pending = false;
-    unlock.disabled = false;
     refresh.disabled = false;
     clear.disabled = false;
   }
 }
 
-accessForm.addEventListener('submit', event => {
-  event.preventDefault();
-  adminCode = codeInput.value.trim();
-  codeInput.value = '';
-  if (!adminCode) {
-    status.textContent = 'Vui lòng nhập mã quản trị.';
-    codeInput.focus();
-    return;
-  }
-  loadResults();
-});
-refresh.addEventListener('click', loadResults);
-clear.addEventListener('click', async () => {
-  if (pending || (!demo && !adminCode)) return;
-  const message = demo
-    ? 'Xóa toàn bộ phiếu dùng thử trên trình duyệt này?'
-    : 'Xóa vĩnh viễn toàn bộ phiếu bình chọn đã lưu?';
-  if (!window.confirm(message)) return;
-
+async function clearResults(adminCode) {
+  if (pending) return;
   pending = true;
   refresh.disabled = true;
   clear.disabled = true;
@@ -123,7 +78,7 @@ clear.addEventListener('click', async () => {
         headers: { Authorization: `Bearer ${adminCode}` }
       });
       if (response.status === 401) {
-        requireAdminCode();
+        status.textContent = 'Mã quản trị không đúng. Vui lòng thử lại.';
         return;
       }
       if (!response.ok) throw new Error('Poll deletion failed');
@@ -137,12 +92,33 @@ clear.addEventListener('click', async () => {
     refresh.disabled = false;
     clear.disabled = false;
   }
+}
+
+refresh.addEventListener('click', loadResults);
+clear.addEventListener('click', () => {
+  if (demo) {
+    if (window.confirm('Xóa toàn bộ phiếu dùng thử trên trình duyệt này?')) clearResults();
+    return;
+  }
+  resetDialog.showModal();
+});
+
+document.querySelector('#cancel-reset').addEventListener('click', () => resetDialog.close());
+resetDialog.addEventListener('close', () => resetForm.reset());
+resetForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const adminCode = codeInput.value.trim();
+  if (!adminCode) {
+    codeInput.value = '';
+    codeInput.reportValidity();
+    return;
+  }
+  resetDialog.close();
+  clearResults(adminCode);
 });
 
 if (demo) {
-  accessForm.hidden = true;
-  refresh.hidden = false;
   document.querySelector('#demo').hidden = false;
   document.querySelector('#survey-link').href = 'khao-sat.html?demo=1';
-  loadResults();
 }
+loadResults();

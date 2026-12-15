@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
   if (req.method === 'POST' && !validVote(vote)) {
     return res.status(400).json({ ok: false });
   }
-  if (req.method !== 'POST') {
+  if (req.method === 'DELETE') {
     const adminPassword = process.env.POLL_ADMIN_PASSWORD;
     if (!adminPassword) return res.status(503).json({ ok: false });
     const authorization = req.headers.authorization;

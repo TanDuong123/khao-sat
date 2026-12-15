@@ -21,16 +21,11 @@
       <div class="heading">
         <h1 id="results-title">Kết quả bình chọn</h1>
         <div class="result-actions">
-          <button id="refresh" type="button" class="secondary" hidden>Làm mới</button>
-          <button id="clear-results" type="button" class="danger" hidden>Xóa dữ liệu</button>
+          <button id="refresh" type="button" class="secondary">Làm mới</button>
+          <button id="clear-results" type="button" class="danger">Xóa dữ liệu</button>
         </div>
       </div>
       <p id="demo" class="notice" hidden>Kết quả dùng thử lấy từ các phiếu đã lưu trong trình duyệt này.</p>
-      <form id="admin-access" class="admin-access" method="post">
-        <label for="admin-code">Mã quản trị</label>
-        <input id="admin-code" type="password" required autocomplete="current-password">
-        <button type="submit">Xem kết quả</button>
-      </form>
       <p id="status" role="status"></p>
       <div id="results" hidden>
         <p id="total" aria-live="polite"></p>
@@ -39,5 +34,15 @@
       </div>
     </section>
   </main>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Xóa toàn bộ phiếu bình chọn?</h2>
+    <p>Thao tác này sẽ xóa vĩnh viễn các phiếu đã lưu.</p>
+    <form id="reset-form" class="admin-access" method="dialog">
+      <label for="admin-code">Mã quản trị</label>
+      <input id="admin-code" type="password" required autocomplete="current-password">
+      <button id="cancel-reset" type="button" class="secondary">Hủy</button>
+      <button type="submit" class="danger">Xác nhận xóa</button>
+    </form>
+  </dialog>
 </body>
 </html>
